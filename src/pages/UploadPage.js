@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { getApiBase } from '../utils/apiBase';
 
 const UploadPage = () => {
   const fileInputRef = useRef(null);
@@ -33,7 +34,7 @@ const UploadPage = () => {
     try {
       const form = new FormData();
       form.append('file', file);
-      const apiBase = (process.env.REACT_APP_API_URL && process.env.REACT_APP_API_URL.trim()) || (process.env.NODE_ENV === 'development' ? 'http://localhost:5000' : '');
+  const apiBase = getApiBase();
 
       // Helpful runtime diagnostic for production misconfigurations
       if (typeof window !== 'undefined' && window.location && window.location.hostname !== 'localhost' && apiBase.includes('localhost')) {

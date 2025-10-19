@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { getApiBase } from '../utils/apiBase';
 
 const DownloadPage = () => {
   const { id } = useParams();
@@ -9,7 +10,7 @@ const DownloadPage = () => {
   useEffect(() => {
     const load = async () => {
       try {
-        const apiBase = (process.env.REACT_APP_API_URL && process.env.REACT_APP_API_URL.trim()) || (process.env.NODE_ENV === 'development' ? 'http://localhost:5000' : '');
+        const apiBase = getApiBase();
         if (typeof window !== 'undefined' && window.location && window.location.hostname !== 'localhost' && apiBase.includes('localhost')) {
           throw new Error('Frontend is calling a localhost API. On Vercel, set REACT_APP_API_URL to your backend URL and redeploy.');
         }
@@ -25,7 +26,7 @@ const DownloadPage = () => {
   }, [id]);
 
   const download = () => {
-    const apiBase = (process.env.REACT_APP_API_URL && process.env.REACT_APP_API_URL.trim()) || (process.env.NODE_ENV === 'development' ? 'http://localhost:5000' : '');
+    const apiBase = getApiBase();
     if (typeof window !== 'undefined' && window.location && window.location.hostname !== 'localhost' && apiBase.includes('localhost')) {
       alert('Frontend is calling a localhost API. On Vercel, set REACT_APP_API_URL to your backend URL and redeploy.');
       return;
