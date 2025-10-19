@@ -49,6 +49,30 @@ Usage
 -----
 - Visit http://localhost:3000 to upload an MP3. After upload, copy the generated link and open it to download.
 
+Deploying to Vercel (and fixing "Failed to fetch")
+--------------------------------------------------
+On Vercel, the React app is static. The API must be hosted separately (Render, Railway, Fly.io, your own server, etc.). If the frontend calls `http://localhost:5000` in production, the browser will fail with "Failed to fetch". Do this:
+
+1) Deploy the backend in `server/` to a public URL
+	- Provision environment variables (see `server/.env.example`):
+	  - `PORT` (optional)
+	  - `MONGO_URL`
+	  - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
+	- After deploy, note the backend base URL (e.g. `https://your-api.onrender.com`).
+
+2) Configure the frontend build on Vercel
+	- In Vercel Project Settings → Environment Variables, add:
+	  - `REACT_APP_API_URL = https://your-api.onrender.com`
+	- Redeploy the project.
+
+3) Optional alternative: host API on the same domain
+	- Use Vercel Serverless Functions or a separate domain and set up rewrites so `/api/*` proxies to your backend.
+	- Then you can set `REACT_APP_API_URL = ''` and ensure relative calls like `/api/files` work.
+
+Runtime diagnostics
+-------------------
+In production, the app shows a helpful error if it detects the API base is still pointing to `localhost`. If you see that message, set `REACT_APP_API_URL` correctly and redeploy.
+
 Testing
 -------
 ```

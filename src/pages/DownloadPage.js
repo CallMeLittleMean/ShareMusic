@@ -9,7 +9,11 @@ const DownloadPage = () => {
   useEffect(() => {
     const load = async () => {
       try {
-        const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:5000'}/api/files/${id}`);
+        const apiBase = (process.env.REACT_APP_API_URL && process.env.REACT_APP_API_URL.trim()) || (process.env.NODE_ENV === 'development' ? 'http://localhost:5000' : '');
+        if (typeof window !== 'undefined' && window.location && window.location.hostname !== 'localhost' && apiBase.includes('localhost')) {
+          throw new Error('Frontend is calling a localhost API. On Vercel, set REACT_APP_API_URL to your backend URL and redeploy.');
+        }
+        const res = await fetch(`${apiBase}/api/files/${id}`);
         if (!res.ok) throw new Error('File not found');
         const data = await res.json();
         setMeta(data);
@@ -21,7 +25,12 @@ const DownloadPage = () => {
   }, [id]);
 
   const download = () => {
-    window.location.href = `${process.env.REACT_APP_API_URL || 'http://localhost:5000'}/api/files/${id}/download`;
+    const apiBase = (process.env.REACT_APP_API_URL && process.env.REACT_APP_API_URL.trim()) || (process.env.NODE_ENV === 'development' ? 'http://localhost:5000' : '');
+    if (typeof window !== 'undefined' && window.location && window.location.hostname !== 'localhost' && apiBase.includes('localhost')) {
+      alert('Frontend is calling a localhost API. On Vercel, set REACT_APP_API_URL to your backend URL and redeploy.');
+      return;
+    }
+    window.location.href = `${apiBase}/api/files/${id}/download`;
   };
 
   if (error) return <div className="page"><p>{error}</p></div>;

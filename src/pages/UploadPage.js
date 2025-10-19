@@ -33,7 +33,14 @@ const UploadPage = () => {
     try {
       const form = new FormData();
       form.append('file', file);
-      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:5000'}/api/files`, {
+      const apiBase = (process.env.REACT_APP_API_URL && process.env.REACT_APP_API_URL.trim()) || (process.env.NODE_ENV === 'development' ? 'http://localhost:5000' : '');
+
+      // Helpful runtime diagnostic for production misconfigurations
+      if (typeof window !== 'undefined' && window.location && window.location.hostname !== 'localhost' && apiBase.includes('localhost')) {
+        throw new Error('Frontend is calling a localhost API. On Vercel, set REACT_APP_API_URL to your backend URL in Project Settings > Environment Variables, then redeploy.');
+      }
+
+      const res = await fetch(`${apiBase}/api/files`, {
         method: 'POST',
         body: form
       });
@@ -41,7 +48,8 @@ const UploadPage = () => {
       const data = await res.json();
       setUploaded(data);
     } catch (err) {
-      alert(err.message);
+      const msg = err?.message || 'Upload failed';
+      alert(msg);
     }
   };
 
