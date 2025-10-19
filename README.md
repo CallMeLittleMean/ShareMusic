@@ -1,6 +1,67 @@
 # Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Music Sharing App (MERN)
+=================================
+
+This app lets you upload an MP3 file and share a link so others can download it. The backend stores file metadata in MongoDB and the raw file in Cloudinary; the frontend is a simple React UI with two pages: upload/share and download.
+
+Setup (Windows PowerShell)
+--------------------------
+
+1) Backend (now inside this project at `music/server`)
+
+- Go to `music/server/` and install deps
+```
+cd .\server
+npm install
+```
+- Create `.env` from `.env.example` and set Cloudinary + MongoDB values. Example:
+```
+copy .env.example .env
+```
+- Start backend
+```
+npm start
+```
+
+2) Frontend
+
+- In `music/`, install deps
+```
+cd ..\music
+npm install
+```
+- (Optional) Create `.env` from `.env.example` if your backend URL differs
+```
+cp .env.example .env
+```
+- Start frontend
+```
+npm start
+```
+
+3) Run both (concurrently) from `music/`
+```
+npm run dev
+```
+
+Usage
+-----
+- Visit http://localhost:3000 to upload an MP3. After upload, copy the generated link and open it to download.
+
+Testing
+-------
+```
+npm test
+```
+
+Notes
+-----
+- Only MP3 files are accepted (mimetype audio/mpeg or .mp3 extension).
+- Backend endpoints:
+	- POST /api/files (multipart form, field "file")
+	- GET /api/files/:id
+	- GET /api/files/:id/download (redirects to Cloudinary file URL)
 
 ## Available Scripts
 

@@ -1,38 +1,16 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: #111827; }
+.container { max-width: 720px; margin: 0 auto; padding: 24px; }
+.page { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+h1 { font-size: 28px; margin: 16px 0 24px; text-align: center; }
+.dropzone { width: 100%; min-height: 260px; border: 2px dashed #9ca3af; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center; color: #6b7280; padding: 16px; cursor: pointer; }
+.filecard { width: 100%; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; background: #f9fafb; }
+.filecard.dark { background: #1f2937; color: #fff; border-color: #111827; }
+.filename { font-weight: 600; }
+.filesize { font-size: 12px; opacity: 0.8; }
+.primary { background: #10b981; color: white; border: 0; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
+.primary:disabled { background: #a7f3d0; cursor: not-allowed; }
+.sharebox { display: flex; width: 100%; gap: 8px; }
+.sharebox input { flex: 1; padding: 10px; border: 1px dashed #9ca3af; border-radius: 6px; }
+.sharebox button { padding: 10px 16px; border-radius: 6px; border: 1px solid #d1d5db; background: #f3f4f6; cursor: pointer; }
+.copymsg { font-size: 12px; color: #059669; }
